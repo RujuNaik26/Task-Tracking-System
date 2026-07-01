@@ -1,0 +1,86 @@
+﻿@model TaskTrack.Models.TaskViewModel
+
+@{
+    ViewData["Title"] = "Edit Task";
+}
+
+<div class="container mt-5">
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">Edit Task</h4>
+        </div>
+        <div class="card-body">
+            <form asp-action="UpdateTask" asp-controller="Task" method="post" enctype="multipart/form-data">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                <input type="hidden" asp-for="TaskId" />
+
+                <div class="mb-3">
+                    <label asp-for="TaskTitle" class="form-label"></label>
+                    <input asp-for="TaskTitle" class="form-control" />
+                    <span asp-validation-for="TaskTitle" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Description" class="form-label"></label>
+                    <input asp-for="Description" class="form-control" />
+                    <span asp-validation-for="Description" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Priority" class="form-label"></label>
+                    <select asp-for="Priority" class="form-select">
+                        <option value="Low">Low</option>
+                        <option value="Medium">Medium</option>
+                        <option value="High">High</option>
+                    </select>
+                    <span asp-validation-for="Priority" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="DueDate" class="form-label"></label>
+                    <input asp-for="DueDate" type="datetime-local" class="form-control" min="@DateTime.Now.ToString("yyyy-MM-dd")" />
+                    <span asp-validation-for="DueDate" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Status" class="form-label"></label>
+                    <select asp-for="Status" class="form-select">
+                        <option value="Pending">Pending</option>
+                        <option value="InProgress">In Progress</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+                    <span asp-validation-for="Status" class="text-danger"></span>
+                </div>
+
+                <!-- ✅ Display AttachmentPath as plain label only -->
+                <div class="mb-3">
+                    <label class="form-label">Attachment</label>
+                    @if (!string.IsNullOrEmpty(Model.AttachmentPath))
+                    {
+                        <p>
+                            <a href="@Model.AttachmentPath" target="_blank" class="btn btn-outline-secondary btn-sm">
+                                View Attachment
+                            </a>
+                            <input asp-for="AttachmentPath" hidden/>
+                        </p>
+                    }
+                    else
+                    {
+                        <p class="text-muted">No attachment available.</p>
+                    }
+                </div>
+
+                <div class="d-flex justify-content-between">
+                    <a asp-action="Index" class="btn btn-outline-secondary">Back to List</a>
+                    <input type="submit" value="Update Changes" class="btn btn-success" />
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

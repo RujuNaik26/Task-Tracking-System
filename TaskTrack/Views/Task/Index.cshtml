@@ -1,0 +1,53 @@
+﻿@model TaskViewModel
+<body>
+    <main class="mt-100">
+        <div id="preloader11" class="preloader1" style="display: none;">
+            <div class="preloader-tube-tunnel1"></div>
+        </div>
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                @TempData["SuccessMessage"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                @TempData["ErrorMessage"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+
+        <div class="container-fluid">
+            <div class="card">
+                <div class="card-body">
+                    <div class="align-items-center">
+                        <a class="btn btn-primary" asp-action="AddTask" asp-controller="Task">Add Task</a>
+                    </div>
+                    <div class="table-responsive">
+                        <table id="Table_TaskId" class="display dt-responsive display" style="width:100%;">
+                            <thead>
+                                <tr class="tableblue">
+                                    <th>Action</th>
+                                    <th>Task Title</th>
+                                    <th>Description</th>
+                                    <th>Priority</th>
+                                    <th>Due Date</th>
+                                    <th>Status</th>
+                                    <th>Attachment</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+
+@section Scripts {
+    <script src="~/js/task.js" type="text/javascript"></script>
+}

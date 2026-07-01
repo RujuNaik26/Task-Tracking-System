@@ -1,0 +1,98 @@
+﻿@model TaskTrack.Models.TaskViewModel
+
+@{
+    ViewData["Title"] = "AddTask";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4 text-primary">Add Task</h2>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <form asp-action="InsertTask" asp-controller="Task" enctype="multipart/form-data" class="row g-3 needs-validation" novalidate>
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <div class="col-md-6">
+                    <label asp-for="TaskTitle" class="form-label"></label>
+                    <input asp-for="TaskTitle" class="form-control" />
+                    <span asp-validation-for="TaskTitle" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="Priority" class="form-label"></label>
+                    <select asp-for="Priority" class="form-select">
+                        <option value="Low">Low</option>
+                        <option value="Medium">Medium</option>
+                        <option value="High">High</option>
+                    </select>
+                    <span asp-validation-for="Priority" class="text-danger"></span>
+                </div>
+
+                <div class="col-12">
+                    <label asp-for="Description" class="form-label"></label>
+                    <textarea asp-for="Description" rows="3" class="form-control"></textarea>
+                    <span asp-validation-for="Description" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="DueDate" class="form-label"></label>
+                    <input asp-for="DueDate" class="form-control" type="datetime-local" min="@DateTime.Now.ToString("yyyy-MM-ddTHH:mm")" />
+                    <span asp-validation-for="DueDate" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="Status" class="form-label"></label>
+                    <select asp-for="Status" class="form-select">
+                        <option value="Pending">Pending</option>
+                        <option value="InProgress">In Progress</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+                    <span asp-validation-for="Status" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6">
+                    <label for="file" class="form-label">Upload Attachment</label>
+                    <input type="file" name="file" id="file" class="form-control" accept=".jpg,.jpeg,.png,.pdf" />
+                    <span class="text-danger" id="fileError"></span>
+                </div>
+
+                <div class="col-12 mt-3">
+                    <button type="submit" class="btn btn-primary px-4">Add Task</button>
+                    <a asp-action="Index" class="btn btn-secondary ms-2">Back to List</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.querySelector("form").addEventListener("submit", function (e) {
+            const fileInput = document.getElementById("file");
+            const file = fileInput.files[0];
+            const errorSpan = document.getElementById("fileError");
+
+            if (file) {
+                const allowedTypes = ["image/jpeg", "image/png", "application/pdf"];
+                const maxSize = 2 * 1024 * 1024; // 2MB
+
+                if (!allowedTypes.includes(file.type)) {
+                    e.preventDefault();
+                    errorSpan.textContent = "Only JPG, PNG, and PDF files are allowed.";
+                    return;
+                }
+
+                if (file.size > maxSize) {
+                    e.preventDefault();
+                    errorSpan.textContent = "File size must be 2MB or less.";
+                    return;
+                }
+
+                errorSpan.textContent = "";
+            }
+        });
+    </script>
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

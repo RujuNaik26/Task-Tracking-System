@@ -1,0 +1,33 @@
+﻿@model UserViewModel
+<body>
+    <main class="mt-100">
+        <div id="preloader11" class="preloader1" style="display: none;">
+            <div class="preloader-tube-tunnel1"></div>
+        </div>
+
+        <div class="container-fluid">
+            <div class="card">
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table id="Table_UserId" class="display dt-responsive display" style="width:100%;">
+                            <thead>
+                                <tr class="tableblue">
+                                    <th>Status</th>
+                                    <th>User Name</th>
+                                    <th>User Email</th>
+                                    <th>CreatedAt</th>
+                                    <th>ModifiedAt</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+
+@section Scripts {
+    <script src="~/js/user.js" type="text/javascript"></script>
+}
